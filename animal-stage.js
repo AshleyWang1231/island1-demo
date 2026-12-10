@@ -1,0 +1,78 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else { root.NessyAnimals = api; api.install(root); }
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  function mapFlashPoint(point, player, stage) {
+    const scale = Math.min(player.width / point.stageWidth, player.height / point.stageHeight);
+    return {
+      x: player.left - stage.left + (player.width - point.stageWidth * scale) / 2 + point.x * scale,
+      y: player.top - stage.top + (player.height - point.stageHeight * scale) / 2 + point.y * scale,
+      scale,
+    };
+  }
+  function reactionFrames(animal, correct) {
+    return correct ? [9,2,3,10,11,7] : [9,6,5,7,0];
+  }
+  function install(win) {
+    let current, audio;
+    function clearReaction() {
+      if (!current) return;
+      clearTimeout(current.timer); current.element.remove(); current = null;
+    }
+    function playReaction(correct) {
+      try {
+        const Audio = win.AudioContext || win.webkitAudioContext;
+        if (!Audio) return;
+        audio ||= new Audio();
+        if (audio.state === 'suspended') audio.resume().catch(() => {});
+        const notes = correct ? [523,659,784] : [440,392,440];
+        notes.forEach((frequency, i) => {
+          const oscillator = audio.createOscillator(), gain = audio.createGain();
+          const start = audio.currentTime + i * .11;
+          oscillator.type = 'sine'; oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(.0001,start);
+          gain.gain.exponentialRampToValueAtTime(.07,start+.015);
+          gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
+          oscillator.connect(gain); gain.connect(audio.destination);
+          oscillator.start(start); oscillator.stop(start+.16);
+        });
+      } catch (_) {}
+    }
+    win.nlpAnimalReaction = (kind, correct, x, y, stageWidth, stageHeight) => {
+      const stage = win.document.getElementById('stage');
+      const player = stage?.querySelector('ruffle-player');
+      if (!stage || !player || !Number.isFinite(+x) || !Number.isFinite(+y) || !(stageWidth > 0 && stageHeight > 0)) return;
+      clearReaction();
+      const animal = kind === 'shirley' ? 'cat' : 'dog';
+      playReaction(!!correct);
+      const frames = reactionFrames(animal, !!correct);
+      const point = mapFlashPoint({x:+x,y:+y,stageWidth:+stageWidth,stageHeight:+stageHeight}, player.getBoundingClientRect(), stage.getBoundingClientRect());
+      const wrapper = win.document.createElement('div');
+      wrapper.className = 'animal-reaction';
+      wrapper.style.left = (point.x - 35 * point.scale) + 'px'; wrapper.style.top = (point.y + 30 * point.scale) + 'px';
+      wrapper.style.width = 165 * point.scale + 'px'; wrapper.style.height = 180 * point.scale + 'px';
+      const bush = win.document.createElement('div'); bush.className = 'animal-bush';
+      const sprite = win.document.createElement('div'); sprite.className = 'animal-sprite animal-' + animal;
+      wrapper.append(sprite,bush);
+      if (correct) for (let i=0;i<4;i++) {
+        const sparkle = win.document.createElement('i'); sparkle.className = 'animal-sparkle sparkle-' + i;
+        sparkle.textContent = '✦'; wrapper.append(sparkle);
+      }
+      stage.append(wrapper);
+      let frame = 0;
+      function advance() {
+        const index = frames[frame++];
+        sprite.style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
+        if (frame < frames.length) current.timer = setTimeout(advance, 320);
+        else current.timer = setTimeout(clearReaction, 8000);
+      }
+      current = {element:wrapper,timer:0}; advance();
+    };
+    win.nlpAnimalReactionEnd = clearReaction;
+    win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
+    win.nlpAnimalReport = () => win.document.body.classList.add('animal-report-visible');
+  }
+  return {mapFlashPoint,reactionFrames,install};
+});

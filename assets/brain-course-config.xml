@@ -1,0 +1,25 @@
+<customGame><standard><words><list name="stage_106253" location="" sentence="" />
+<list name="stage_106477" location="" sentence="" /></words><sentences><list name="" location="" /></sentences></standard><custom><wordlist name="stage_106253">
+<question correct="1" a="hat" b="hid" c="hot" d="his">Put it on.</question>
+<question correct="1" a="dog" b="pen" c="dot" d="dig">A pet.</question>
+<question correct="1" a="hop" b="hot" c="him" d="hut">I can _ on one leg.</question>
+<question correct="1" a="bed" b="red" c="leg" d="has">Get in it.</question>
+<question correct="1" a="hit" b="hat" c="hum" d="hog">Do it with a bat.</question>
+<question correct="1" a="job" b="jet" c="jog" d="jug">Get on with the _.</question>
+<question correct="1" a="bus" b="big" c="bit" d="bad">Get on it.</question>
+<question correct="1" a="hot" b="ham" c="hop" d="him">The sun is _.</question>
+<question correct="1" a="fit" b="fat" c="fan" d="fog">Run to get _.</question>
+<question correct="1" a="mug" b="bug" c="mud" d="mop">A big cup.</question>
+</wordlist>
+<wordlist name="stage_106477">
+<question correct="1" a="drum" b="drag" c="drop" d="drip">Hit it with a stick.</question>
+<question correct="1" a="swim" b="spin" c="stop" d="skin">You get wet if you _.</question>
+<question correct="1" a="frog" b="from" c="fresh" d="flag">It can hop in a pond.</question>
+<question correct="1" a="spot" b="spin" c="stop" d="plan">A dot on the skin.</question>
+<question correct="1" a="stop" b="swim" c="drop" d="step">Do not go.</question>
+<question correct="1" a="slim" b="skip" c="slam" d="swim">Thin.</question>
+<question correct="1" a="crab" b="drop" c="plan" d="trap">It is in the sea.</question>
+<question correct="1" a="slip" b="slim" c="flat" d="slam">A skid in the wet.</question>
+<question correct="1" a="flag" b="flat" c="from" d="flip">It will flap in the wind.</question>
+<question correct="1" a="drag" b="trip" c="drum" d="drop">Pull it.</question>
+</wordlist></custom></customGame>
