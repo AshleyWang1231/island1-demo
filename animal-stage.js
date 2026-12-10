@@ -12,14 +12,19 @@
       scale,
     };
   }
+  function reactionSpriteInset(point) {
+    return Math.max(0, 105 * point.scale - point.y);
+  }
   function reactionFrames(animal, correct) {
     return correct ? [9,2,3,10,11,7] : [9,6,5,7,0];
   }
   function install(win) {
     let current, audio;
+    const schedule = win.setTimeout ? win.setTimeout.bind(win) : setTimeout;
+    const cancel = win.clearTimeout ? win.clearTimeout.bind(win) : clearTimeout;
     function clearReaction() {
       if (!current) return;
-      clearTimeout(current.timer); current.element.remove(); current = null;
+      cancel(current.timer); current.element.remove(); current = null;
     }
     function playReaction(correct) {
       try {
@@ -54,8 +59,14 @@
       wrapper.style.left = (point.x - 35 * point.scale) + 'px'; wrapper.style.top = (point.y + 30 * point.scale) + 'px';
       wrapper.style.width = 165 * point.scale + 'px'; wrapper.style.height = 180 * point.scale + 'px';
       const bush = win.document.createElement('div'); bush.className = 'animal-bush';
-      const sprite = win.document.createElement('div'); sprite.className = 'animal-sprite animal-' + animal;
-      wrapper.append(sprite,bush);
+      const sprites = [0,1].map(() => {
+        const sprite = win.document.createElement('div'); sprite.className = 'animal-sprite animal-' + animal;
+        const inset = reactionSpriteInset(point);
+        if (inset > 0) { sprite.style.top = inset + 'px'; sprite.style.left = sprite.style.right = (inset / 2) + 'px'; }
+        return sprite;
+      });
+      sprites[0].style.opacity = '1'; sprites[1].style.opacity = '0';
+      wrapper.append(...sprites,bush);
       if (correct) for (let i=0;i<4;i++) {
         const sparkle = win.document.createElement('i'); sparkle.className = 'animal-sparkle sparkle-' + i;
         sparkle.textContent = '✦'; wrapper.append(sparkle);
@@ -63,10 +74,12 @@
       stage.append(wrapper);
       let frame = 0;
       function advance() {
-        const index = frames[frame++];
-        sprite.style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
-        if (frame < frames.length) current.timer = setTimeout(advance, 320);
-        else current.timer = setTimeout(clearReaction, 8000);
+        const index = frames[frame], active = frame % 2;
+        sprites[active].style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
+        sprites[active].style.opacity = '1'; sprites[1-active].style.opacity = '0';
+        frame++;
+        if (frame < frames.length) current.timer = schedule(advance, 320);
+        else current.timer = schedule(clearReaction, 8000);
       }
       current = {element:wrapper,timer:0}; advance();
     };
@@ -74,5 +87,5 @@
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
     win.nlpAnimalReport = () => win.document.body.classList.add('animal-report-visible');
   }
-  return {mapFlashPoint,reactionFrames,install};
+  return {mapFlashPoint,reactionSpriteInset,reactionFrames,install};
 });
