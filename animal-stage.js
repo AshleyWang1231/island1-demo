@@ -85,7 +85,20 @@
     };
     win.nlpAnimalReactionEnd = clearReaction;
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
-    win.nlpAnimalReport = () => win.document.body.classList.add('animal-report-visible');
+    win.nlpAnimalCave = visible => {
+      if (visible) win.document.body.classList.add('animal-cave-visible');
+      else win.document.body.classList.remove('animal-cave-visible', 'animal-cave-hero');
+    };
+    win.nlpAnimalCaveHero = animal => {
+      if (animal === 'cat' || animal === 'dog') {
+        win.document.body.dataset.caveHero = animal;
+        win.document.body.classList.add('animal-cave-hero');
+      } else win.document.body.classList.remove('animal-cave-hero');
+    };
+    win.nlpAnimalReport = () => {
+      win.nlpAnimalCave(false);
+      win.document.body.classList.add('animal-report-visible');
+    };
   }
   return {mapFlashPoint,reactionSpriteInset,reactionFrames,install};
 });
