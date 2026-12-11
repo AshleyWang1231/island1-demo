@@ -138,7 +138,13 @@
   window.nlpBoot = async (status) => {
     status('Reading file list…');
     const savedState = idbGet('state').catch(e => { blocked = true; saveFailed(e); return null; });
-    const starterData = fetch('course-starter-data.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    const starterData = new Promise(resolve => {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => { controller?.abort(); resolve(null); }, 6000);
+      fetch('course-starter-data.json', controller ? {signal: controller.signal} : undefined)
+        .then(r => r.ok ? r.json() : null).catch(() => null)
+        .then(bundle => { clearTimeout(timer); resolve(bundle); });
+    });
     const starterFiles = fetch('manifest.json').then(async mr => {
       if (!mr.ok) throw new Error('manifest.json could not be loaded (' + mr.status + ')');
       const manifest = await mr.json();

@@ -16,7 +16,7 @@
     return Math.max(0, 105 * point.scale - point.y);
   }
   function reactionFrames(animal, correct) {
-    return correct ? [9,2,3,10,11,7] : [9,6,5,7,0];
+    return correct ? [1,4,5,6,7,0] : [1,8,9,10,11,0];
   }
   function install(win) {
     let current, audio;
@@ -78,7 +78,7 @@
         sprites[active].style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
         sprites[active].style.opacity = '1'; sprites[1-active].style.opacity = '0';
         frame++;
-        if (frame < frames.length) current.timer = schedule(advance, 320);
+        if (frame < frames.length) current.timer = schedule(advance, 210);
         else current.timer = schedule(clearReaction, 8000);
       }
       current = {element:wrapper,timer:0}; advance();

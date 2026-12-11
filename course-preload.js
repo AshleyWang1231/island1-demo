@@ -14,7 +14,7 @@
   const files = [
     'ruffle/' + (modern ? '172de42e6619eac8f371.wasm' : '878d548199cddef07035.wasm'),
     'ruffle/ruffle.js', 'sqljs/sql-wasm.wasm', 'manifest.json', 'course-starter-data.json', 'nlp-course.swf',
-    'assets/animals/cat-poses.png', 'assets/animals/dog-poses.png', 'assets/animals/bush.png',
+    'assets/animals/cat-acting.png', 'assets/animals/dog-acting.png', 'assets/animals/bush.png',
     'system/features/master_menu/master_menu.swf', 'system/features/profile_control/profile-course.swf',
     'system/data/config-course.xml', 'system/data/wordlists-course.xml',
     'assets/stage-wordlists/stage_106217/stage_106217.xml',
