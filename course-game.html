@@ -226,7 +226,7 @@ body{padding:0;overflow:hidden;background:#10273a}
 .animal-reaction.is-correct .animal-cat{background-image:url('assets/animals/cat-celebrate.png')}
 .animal-reaction.is-correct .animal-dog{background-image:url('assets/animals/dog-celebrate.png')}
 .animal-reaction.is-incorrect .animal-cat{background-image:url('assets/animals/cat-encourage.png')}
-.animal-reaction.is-incorrect .animal-dog{background-image:url('assets/animals/dog-encourage.png')}
+.animal-reaction.is-incorrect .animal-dog{background-image:url('assets/animals/dog-encourage-v2.png')}
 .animal-reaction.is-correct .animal-sprite{transform-origin:50% 88%;animation:animal-cheer 1.45s ease-in-out both}
 .animal-reaction.is-incorrect .animal-sprite{transform-origin:50% 88%;animation:animal-encourage 1.45s ease-in-out both}
 @keyframes animal-cheer{0%{transform:translateY(35%) scale(.65)}28%{transform:translateY(0) scale(1)}43%{transform:translateY(2%) scale(1.04,.95)}59%{transform:translateY(-4%) scale(.97,1.04)}73%{transform:translateY(0) scale(1.04,.96)}87%{transform:translateY(-2%) scale(.99,1.02)}100%{transform:translateY(0) scale(1)}}
@@ -247,7 +247,7 @@ body.animal-report-visible .animal-report-pets{display:block}
 .animal-report-pets .animal-cat{left:0;background-image:url('assets/animals/cat-celebrate.png')}
 .animal-report-pets .animal-dog{left:50%;background-image:url('assets/animals/dog-celebrate.png');animation-delay:-.6s}
 body[data-animal-result="encourage"] .animal-report-pets .animal-cat{background-image:url('assets/animals/cat-encourage.png')}
-body[data-animal-result="encourage"] .animal-report-pets .animal-dog{background-image:url('assets/animals/dog-encourage.png')}
+body[data-animal-result="encourage"] .animal-report-pets .animal-dog{background-image:url('assets/animals/dog-encourage-v2.png')}
 .animal-outro-pets{display:none;position:absolute;z-index:5;left:1%;top:48%;width:30%;height:30%;pointer-events:none;animation:outro-arrive 1s ease-out both}
 body.animal-outro-visible .animal-outro-pets{display:block}
 .animal-outro-pets .animal-cat{inset:0 auto auto 0;width:55%;aspect-ratio:1;background-image:url('assets/animals/cat-outro.png');animation:cave-mine 1.2s steps(1,end) both}

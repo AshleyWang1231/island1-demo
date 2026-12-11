@@ -77,7 +77,7 @@
       for (const animal of ['cat','dog']) for (const emotion of ['celebrate','encourage']) {
         const image = new win.Image();
         image.fetchPriority = 'low';
-        image.src = 'assets/animals/' + animal + '-' + emotion + '.png';
+        image.src = 'assets/animals/' + animal + '-' + emotion + (animal === 'dog' && emotion === 'encourage' ? '-v2' : '') + '.png';
       }
       schedule(() => {
         try { animalVoice('cat'); animalVoice('dog'); } catch (_) {}
