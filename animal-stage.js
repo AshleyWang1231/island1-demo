@@ -81,7 +81,7 @@
       }
       schedule(() => {
         try { animalVoice('cat'); animalVoice('dog'); } catch (_) {}
-        for (const animal of ['cat','dog']) for (const action of ['mine','reward','outro']) {
+        for (const animal of ['cat','dog']) for (const action of ['mine','reward','outro','celebrate']) {
           const image = new win.Image();
           image.fetchPriority = 'low';
           image.src = 'assets/animals/' + animal + '-' + action + '.png';
