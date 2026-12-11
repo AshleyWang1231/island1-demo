@@ -238,12 +238,17 @@ body.game-visible:not(.report-phase) .animal-guide{display:block}
 @keyframes guide-bob{0%,100%{transform:translateY(2%) rotate(-3deg)}50%{transform:translateY(-4%) rotate(3deg)}}
 .animal-peek{display:none;position:absolute;z-index:3;left:10%;top:0;width:14%;aspect-ratio:1;pointer-events:none}
 body.game-visible:not(.report-phase) .animal-peek{display:block}
-body.brain-game.game-visible:not(.report-phase) .animal-guide{left:0;right:auto;width:12%;height:14%}
-body.brain-game .animal-peek{display:none!important}
+body.brain-game .animal-guide,body.brain-game .animal-peek{display:none!important}
 .animal-peek .animal-cat{inset:0;background-position:100% 50%;animation:peek 14s ease-in-out infinite}
 .animal-peek .animal-dog{inset:0;background-position:0 0;animation:peek 14s ease-in-out 7s infinite}
 @keyframes peek{0%,15%,38%,100%{transform:translateY(-100%) rotate(-12deg);opacity:0}19%,31%{transform:translateY(-5%) rotate(7deg);opacity:1}}
 .animal-report-pets{display:none;position:absolute;z-index:6;left:62%;top:56%;width:20%;height:27%;pointer-events:none}
+.animal-brain-scientist{display:none;position:absolute;z-index:5;pointer-events:none;background:url('assets/animals/cat-scientist.png') 0 0 / 400% 300% no-repeat;animation:guide-bob 2s ease-in-out infinite}
+body.animal-brain-intro .animal-brain-scientist{display:block;left:9%;top:14%;width:30%;aspect-ratio:1}
+body.animal-brain-game .animal-brain-scientist{display:block;left:33.5%;top:0;width:27%;aspect-ratio:1}
+body[data-brain-reaction="correct"] .animal-brain-scientist{background-position:66.666% 50%;animation:guide-bob .5s ease-in-out infinite}
+body[data-brain-reaction="incorrect"] .animal-brain-scientist{background-position:0 100%}
+body[data-brain-reaction="thinking"] .animal-brain-scientist{background-position:33.333% 100%}
 body.animal-report-visible .animal-report-pets{display:block}
 .animal-report-pets .animal-cat,.animal-report-pets .animal-dog{inset:auto;top:20%;width:50%;aspect-ratio:1;animation:cave-mine 2.4s steps(1,end) infinite}
 .animal-report-pets .animal-cat{left:0;background-image:url('assets/animals/cat-celebrate.png')}
@@ -338,6 +343,7 @@ body[data-cave-hero="dog"] .animal-cave-celebration{background-image:url('assets
       <div class="boot" id="boot"><div class="ring"></div><div id="boottxt">Warming up…</div><button id="retry" type="button" hidden>Try again</button><noscript><p>Please turn on JavaScript to use Nessy Learning.</p></noscript></div>
       <div class="animal-guide" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-peek" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
+      <div class="animal-brain-scientist" aria-hidden="true"></div>
       <div class="animal-outro-pets" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-cave-miner animal-cave-cat" aria-hidden="true"></div>
       <div class="animal-cave-miner animal-cave-dog" aria-hidden="true"></div>

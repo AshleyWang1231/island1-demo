@@ -142,9 +142,23 @@
       advance();
     };
     win.nlpAnimalReactionEnd = clearReaction;
+    let brainReactionTimer;
+    win.nlpBrainScene = scene => {
+      cancel(brainReactionTimer);
+      win.document.body.classList.remove('animal-brain-intro','animal-brain-game');
+      win.document.body.dataset.brainReaction = 'idle';
+      if (scene === 'intro' || scene === 'game') win.document.body.classList.add('animal-brain-' + scene);
+    };
+    win.nlpBrainReaction = reaction => {
+      if (!['correct','incorrect','thinking'].includes(reaction)) return;
+      cancel(brainReactionTimer);
+      win.document.body.dataset.brainReaction = reaction;
+      brainReactionTimer = schedule(() => { win.document.body.dataset.brainReaction = 'idle'; }, 1800);
+    };
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
     win.nlpAnimalOutro = () => win.document.body.classList.add('animal-outro-visible');
     win.nlpAnimalCave = visible => {
+      if (visible) win.nlpBrainScene('end');
       win.document.body.classList.remove('animal-outro-visible');
       if (visible) win.document.body.classList.add('animal-cave-visible');
       else win.document.body.classList.remove('animal-cave-visible', 'animal-cave-hero');
@@ -156,6 +170,7 @@
       } else win.document.body.classList.remove('animal-cave-hero');
     };
     win.nlpAnimalReport = () => {
+      win.nlpBrainScene('end');
       win.nlpAnimalCave(false);
       win.document.body.classList.add('animal-report-visible');
     };
