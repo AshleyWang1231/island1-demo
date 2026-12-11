@@ -16,7 +16,7 @@
     return Math.max(0, 105 * point.scale - point.y);
   }
   function reactionFrames(animal, correct) {
-    return correct ? [0,1,2,3,4,5,6,7,8,9,10,11] : [1,8,9,10,11,0];
+    return [0,1,2,3,4,5,6,7,8,9,10,11];
   }
   function install(win) {
     let current, audio;
@@ -52,10 +52,10 @@
     win.nlpAnimalPreload = () => {
       if (warmed || !win.Image || win.navigator?.connection?.saveData) return;
       warmed = true;
-      for (const animal of ['cat','dog']) {
+      for (const animal of ['cat','dog']) for (const emotion of ['celebrate','encourage']) {
         const image = new win.Image();
         image.fetchPriority = 'low';
-        image.src = 'assets/animals/' + animal + '-celebrate.png';
+        image.src = 'assets/animals/' + animal + '-' + emotion + '.png';
       }
     };
     win.nlpAnimalReaction = (kind, correct, x, y, stageWidth, stageHeight) => {
@@ -74,7 +74,9 @@
         return sprite;
       });
       sprites[0].style.opacity = '1'; sprites[1].style.opacity = '0';
-      wrapper.append(...sprites,bush);
+      const actor = win.document.createElement('div'); actor.className = 'animal-actor-clip';
+      actor.append(...sprites);
+      wrapper.append(actor,bush);
       if (correct) for (let i=0;i<4;i++) {
         const sparkle = win.document.createElement('i'); sparkle.className = 'animal-sparkle sparkle-' + i;
         sparkle.textContent = '✦'; wrapper.append(sparkle);
@@ -86,7 +88,7 @@
         sprites[active].style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
         sprites[active].style.opacity = '1'; sprites[1-active].style.opacity = '0';
         frame++;
-        if (frame < frames.length) current.timer = schedule(advance, correct ? 100 : 210);
+        if (frame < frames.length) current.timer = schedule(advance, 100);
         else current.timer = schedule(clearReaction, 8000);
       }
       function reposition() {
