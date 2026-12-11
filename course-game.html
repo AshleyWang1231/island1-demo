@@ -238,6 +238,8 @@ body.game-visible:not(.report-phase) .animal-guide{display:block}
 @keyframes guide-bob{0%,100%{transform:translateY(2%) rotate(-3deg)}50%{transform:translateY(-4%) rotate(3deg)}}
 .animal-peek{display:none;position:absolute;z-index:3;left:10%;top:0;width:14%;aspect-ratio:1;pointer-events:none}
 body.game-visible:not(.report-phase) .animal-peek{display:block}
+body.brain-game.game-visible:not(.report-phase) .animal-guide{left:0;right:auto;width:12%;height:14%}
+body.brain-game .animal-peek{display:none!important}
 .animal-peek .animal-cat{inset:0;background-position:100% 50%;animation:peek 14s ease-in-out infinite}
 .animal-peek .animal-dog{inset:0;background-position:0 0;animation:peek 14s ease-in-out 7s infinite}
 @keyframes peek{0%,15%,38%,100%{transform:translateY(-100%) rotate(-12deg);opacity:0}19%,31%{transform:translateY(-5%) rotate(7deg);opacity:1}}

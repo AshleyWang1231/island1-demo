@@ -7,7 +7,10 @@
   const status = document.createElement('p');
   status.id = 'course-status';
   status.setAttribute('role', 'status');
-  document.addEventListener('DOMContentLoaded', () => document.body.append(status));
+  document.addEventListener('DOMContentLoaded', () => {
+    if (brain) document.body.classList?.add('brain-game');
+    document.body.append(status);
+  });
   if (!lesson) {
     status.textContent = 'This activity is not available yet.';
     return;
