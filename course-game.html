@@ -238,6 +238,10 @@ body.animal-report-visible .animal-report-pets{display:block}
 .animal-report-pets .animal-dog{inset:auto;left:50%;top:20%;width:50%;aspect-ratio:1;background-position:66.666% 50%;animation:guide-bob 1.2s ease-in-out infinite reverse}
 body[data-animal-result="encourage"] .animal-report-pets .animal-cat{background-position:66.666% 100%}
 body[data-animal-result="encourage"] .animal-report-pets .animal-dog{background-position:66.666% 100%}
+.animal-outro-pets{display:none;position:absolute;z-index:5;left:1%;top:48%;width:30%;height:30%;pointer-events:none}
+body.animal-outro-visible .animal-outro-pets{display:block}
+.animal-outro-pets .animal-cat{inset:0 auto auto 0;width:55%;aspect-ratio:1;background-position:100% 50%;animation:guide-bob 1.5s ease-in-out infinite}
+.animal-outro-pets .animal-dog{inset:18% auto auto 45%;width:48%;aspect-ratio:1;background-position:100% 50%;animation:guide-bob 1.7s ease-in-out infinite reverse}
 .animal-cave-miner{display:none;position:absolute;z-index:5;width:15%;aspect-ratio:1;background-image:url('assets/animals/miner-poses.png');background-size:400% 200%;background-repeat:no-repeat;pointer-events:none}
 body.animal-cave-visible .animal-cave-miner{display:block}
 .animal-cave-cat{left:30%;top:2%;animation:cave-cat 2.4s steps(1,end) infinite}
@@ -322,6 +326,7 @@ body[data-cave-hero="dog"] .animal-cave-celebration{background-position:100% 100
       <div class="boot" id="boot"><div class="ring"></div><div id="boottxt">Warming up…</div><button id="retry" type="button" hidden>Try again</button><noscript><p>Please turn on JavaScript to use Nessy Learning.</p></noscript></div>
       <div class="animal-guide" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-peek" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
+      <div class="animal-outro-pets" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-cave-miner animal-cave-cat" aria-hidden="true"></div>
       <div class="animal-cave-miner animal-cave-dog" aria-hidden="true"></div>
       <div class="animal-cave-celebration" aria-hidden="true"></div>

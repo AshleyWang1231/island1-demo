@@ -32,7 +32,7 @@
     if (completed) {
       completed = false;
       receiver.cancel();
-      document.body.classList?.remove('report-phase', 'game-visible', 'animal-report-visible', 'animal-cave-visible', 'animal-cave-hero');
+      document.body.classList?.remove('report-phase', 'game-visible', 'animal-report-visible', 'animal-cave-visible', 'animal-cave-hero', 'animal-outro-visible');
       status.textContent = '';
       try {
         if (!document.querySelector('ruffle-player')?.nlpLaunchProbe(stageId)) throw Error('restart failed');

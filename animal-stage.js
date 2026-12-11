@@ -85,7 +85,9 @@
     };
     win.nlpAnimalReactionEnd = clearReaction;
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
+    win.nlpAnimalOutro = () => win.document.body.classList.add('animal-outro-visible');
     win.nlpAnimalCave = visible => {
+      win.document.body.classList.remove('animal-outro-visible');
       if (visible) win.document.body.classList.add('animal-cave-visible');
       else win.document.body.classList.remove('animal-cave-visible', 'animal-cave-hero');
     };
