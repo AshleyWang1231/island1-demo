@@ -78,9 +78,10 @@
     }, 0);
   };
   window.nlpProbeGameStarted = (id, wordlist) => {
-    if (id === gameId && wordlist === 'stage_' + stageId) { gameStarted = true; receiver.start(); window.nlpAnimalPreload?.(); document.body.classList?.add('game-visible'); if (suspended) playerControl('pause'); }
+    if (id === gameId && wordlist === 'stage_' + stageId) { gameStarted = true; receiver.start(); window.nlpAnimalPreload?.(); if (brain) document.body.classList?.add('game-visible'); if (suspended) playerControl('pause'); }
     else receiver.cancel();
   };
+  window.nlpGorillaReady = () => { if (!brain && gameStarted) document.body.classList?.add('game-visible'); };
   window.nlpProbeGameResults = (id, hits, misses, single, time, legacyError, wordlist) => {
     if (wordlist !== 'stage_' + stageId) return;
     if (pendingSave) return;

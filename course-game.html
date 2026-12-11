@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b8fe8">
-<title>Nessy Learning</title>
+<title>island1-demo</title>
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Fredoka;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
@@ -77,12 +77,20 @@ header :focus-visible{outline-color:#fff}
 #stage ruffle-player{position:absolute; inset:0; width:100%; height:100%; display:block}
 .boot{position:absolute; inset:0; z-index:2; display:grid; place-content:center; justify-items:center; gap:1rem; color:#fff; font-family:Fredoka,'Trebuchet MS',system-ui,sans-serif; font-weight:500; font-size:1.3rem; text-align:center; padding:1rem; transition:opacity .5s;
   background:linear-gradient(#0b8fe8,#6fc4ff 70%,#b3e1ff)}
+.boot-pets{display:flex;gap:1rem;height:8rem;align-items:center;justify-content:center}
+.boot-pet{width:7rem;height:7rem;background-size:400% 300%;background-repeat:no-repeat;animation:guide-bob 2s ease-in-out infinite}
+.boot-pet.cat{background-image:url(assets/animals/cat-acting.png);background-position:0 0}
+.boot-pet.dog{background-image:url(assets/animals/dog-acting.png);background-position:0 0;animation-delay:-1s}
 .boot .ring{width:3.4rem; height:3.4rem; border-radius:50%; border:5px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .9s linear infinite}
 body.ready.game-visible .boot{opacity:0; pointer-events:none}
 body:not(.game-visible) #stage ruffle-player{visibility:hidden}
 body.report-phase #stage::before{height:15%;background:#fff}
 body.report-phase #stage::after{display:block;top:0;right:0;bottom:auto;width:21%;height:8%;background:#fff}
-body.failed .boot .ring{display:none}
+body.failed .boot-pets{display:flex;gap:1rem;height:8rem;align-items:center;justify-content:center}
+.boot-pet{width:7rem;height:7rem;background-size:400% 300%;background-repeat:no-repeat;animation:guide-bob 2s ease-in-out infinite}
+.boot-pet.cat{background-image:url(assets/animals/cat-acting.png);background-position:0 0}
+.boot-pet.dog{background-image:url(assets/animals/dog-acting.png);background-position:0 0;animation-delay:-1s}
+.boot .ring{display:none}
 #retry{height:2.9rem; padding:0 1.4rem; border-radius:999px; border:0; background:var(--hot); color:var(--on-hot); font-family:Fredoka,'Trebuchet MS',system-ui,sans-serif; font-weight:600; font-size:1rem; box-shadow:0 .25rem 0 var(--hot-deep); transition:transform .15s, box-shadow .15s}
 #retry:hover{transform:translateY(-2px); box-shadow:0 .38rem 0 var(--hot-deep)}
 #retry:active{transform:translateY(.25rem); box-shadow:0 0 0 var(--hot-deep)}
@@ -339,8 +347,8 @@ body[data-cave-hero="dog"] .animal-cave-celebration{background-image:url('assets
   </header>
 
   <main id="frame">
-    <div id="stage" role="region" aria-label="Nessy Learning Programme">
-      <div class="boot" id="boot"><div class="ring"></div><div id="boottxt">Warming up…</div><button id="retry" type="button" hidden>Try again</button><noscript><p>Please turn on JavaScript to use Nessy Learning.</p></noscript></div>
+    <div id="stage" role="region" aria-label="Island 1 game">
+      <div class="boot" id="boot"><div class="boot-pets" aria-hidden="true"><div class="boot-pet cat"></div><div class="boot-pet dog"></div></div><div class="ring"></div><div id="boottxt">Warming up…</div><button id="retry" type="button" hidden>Try again</button><noscript><p>Please turn on JavaScript to use Nessy Learning.</p></noscript></div>
       <div class="animal-guide" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-peek" aria-hidden="true"><div class="animal-sprite animal-cat"></div><div class="animal-sprite animal-dog"></div></div>
       <div class="animal-brain-scientist" aria-hidden="true"></div>
