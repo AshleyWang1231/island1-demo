@@ -52,7 +52,7 @@
     function animalVoice(animal) {
       if (!win.Audio) return null;
       if (!voices[animal]) {
-        const clip = new win.Audio('assets/animals/' + animal + '-voice.mp3');
+        const clip = new win.Audio('assets/animals/' + animal + (animal === 'cat' ? '-voice-v2.mp3' : '-voice.mp3'));
         clip.preload = 'auto';
         voices[animal] = clip;
       }

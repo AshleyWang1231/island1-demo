@@ -1,8 +1,7 @@
 Animal voice sound credits
 
-cat-voice.mp3: based on a trimmed recording of "Meow of a Siamese cat" by freemaster2, CC0 1.0. The intermediate WAV was trimmed and normalized by CureJe; this version was encoded as MP3 and reduced in volume.
-Source: https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav
-Intermediate: https://github.com/CureJe/sedentary-reminder/blob/main/assets/audio/README.md
+cat-voice-v2.mp3: "cat meow" by tuberatanka, CC0 1.0. Unmodified MP3 provided by Slap Alert.
+Source: https://slapalert.com/sounds/cat-meow
 
 dog-voice.mp3: excerpt from "Ladrido perro" by Edo.pt2, CC0 1.0. This version extracts the first bark, adds short fades, reduces volume and encodes it as MP3.
 Source: https://commons.wikimedia.org/wiki/File:Ladrido_perro.ogg
