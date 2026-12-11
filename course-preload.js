@@ -12,6 +12,7 @@
   let modern = false;
   try { modern = features.every(bytes => WebAssembly.validate(new Uint8Array(bytes))); } catch (_) {}
   const files = [
+    'course-game.html?stage=106217', 'course-host.js', 'course-game.js', 'course-persistence.js', 'sqljs/sql-wasm.js',
     'ruffle/' + (modern ? '172de42e6619eac8f371.wasm' : '878d548199cddef07035.wasm'),
     'ruffle/ruffle.js', 'sqljs/sql-wasm.wasm', 'manifest.json', 'nlp-course.swf',
     'assets/animals/cat-acting.png', 'assets/animals/dog-acting.png', 'assets/animals/bush.png',
