@@ -24,7 +24,10 @@
     const cancel = win.clearTimeout ? win.clearTimeout.bind(win) : clearTimeout;
     function clearReaction() {
       if (!current) return;
-      cancel(current.timer); current.element.remove(); current = null;
+      cancel(current.timer);
+      win.removeEventListener?.('resize', current.reposition);
+      current.observer?.disconnect();
+      current.element.remove(); current = null;
     }
     function playReaction(correct) {
       try {
@@ -53,16 +56,11 @@
       const animal = kind === 'shirley' ? 'cat' : 'dog';
       playReaction(!!correct);
       const frames = reactionFrames(animal, !!correct);
-      const point = mapFlashPoint({x:+x,y:+y,stageWidth:+stageWidth,stageHeight:+stageHeight}, player.getBoundingClientRect(), stage.getBoundingClientRect());
       const wrapper = win.document.createElement('div');
       wrapper.className = 'animal-reaction ' + (correct ? 'is-correct' : 'is-incorrect');
-      wrapper.style.left = (point.x - 35 * point.scale) + 'px'; wrapper.style.top = (point.y + 30 * point.scale) + 'px';
-      wrapper.style.width = 165 * point.scale + 'px'; wrapper.style.height = 180 * point.scale + 'px';
       const bush = win.document.createElement('div'); bush.className = 'animal-bush';
       const sprites = [0,1].map(() => {
         const sprite = win.document.createElement('div'); sprite.className = 'animal-sprite animal-' + animal;
-        const inset = reactionSpriteInset(point);
-        if (inset > 0) { sprite.style.top = inset + 'px'; sprite.style.left = sprite.style.right = (inset / 2) + 'px'; }
         return sprite;
       });
       sprites[0].style.opacity = '1'; sprites[1].style.opacity = '0';
@@ -81,7 +79,25 @@
         if (frame < frames.length) current.timer = schedule(advance, 210);
         else current.timer = schedule(clearReaction, 8000);
       }
-      current = {element:wrapper,timer:0}; advance();
+      function reposition() {
+        const point = mapFlashPoint({x:+x,y:+y,stageWidth:+stageWidth,stageHeight:+stageHeight}, player.getBoundingClientRect(), stage.getBoundingClientRect());
+        wrapper.style.left = (point.x - 35 * point.scale) + 'px'; wrapper.style.top = (point.y + 30 * point.scale) + 'px';
+        wrapper.style.width = 165 * point.scale + 'px'; wrapper.style.height = 180 * point.scale + 'px';
+        const inset = reactionSpriteInset(point);
+        for (const sprite of sprites) {
+          sprite.style.top = inset > 0 ? inset + 'px' : '';
+          sprite.style.left = sprite.style.right = inset > 0 ? (inset / 2) + 'px' : '';
+        }
+      }
+      current = {element:wrapper,timer:0,reposition,observer:null};
+      reposition();
+      win.addEventListener?.('resize', reposition);
+      if (win.ResizeObserver) {
+        current.observer = new win.ResizeObserver(reposition);
+        current.observer.observe(stage);
+        current.observer.observe(player);
+      }
+      advance();
     };
     win.nlpAnimalReactionEnd = clearReaction;
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
