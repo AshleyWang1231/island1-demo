@@ -55,7 +55,7 @@
       const frames = reactionFrames(animal, !!correct);
       const point = mapFlashPoint({x:+x,y:+y,stageWidth:+stageWidth,stageHeight:+stageHeight}, player.getBoundingClientRect(), stage.getBoundingClientRect());
       const wrapper = win.document.createElement('div');
-      wrapper.className = 'animal-reaction';
+      wrapper.className = 'animal-reaction ' + (correct ? 'is-correct' : 'is-incorrect');
       wrapper.style.left = (point.x - 35 * point.scale) + 'px'; wrapper.style.top = (point.y + 30 * point.scale) + 'px';
       wrapper.style.width = 165 * point.scale + 'px'; wrapper.style.height = 180 * point.scale + 'px';
       const bush = win.document.createElement('div'); bush.className = 'animal-bush';
