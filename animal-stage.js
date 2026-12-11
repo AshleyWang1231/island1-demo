@@ -58,7 +58,7 @@
         image.src = 'assets/animals/' + animal + '-' + emotion + '.png';
       }
       schedule(() => {
-        for (const animal of ['cat','dog']) for (const action of ['mine','reward']) {
+        for (const animal of ['cat','dog']) for (const action of ['mine','reward','outro']) {
           const image = new win.Image();
           image.fetchPriority = 'low';
           image.src = 'assets/animals/' + animal + '-' + action + '.png';
