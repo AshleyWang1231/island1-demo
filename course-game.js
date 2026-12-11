@@ -44,10 +44,10 @@
   });
   document.addEventListener('DOMContentLoaded', () => {
     const back = document.getElementById('course-back');
-    back.href = 'index.html';
+    back.href = 'index.html#lesson-1-' + encodeURIComponent(lesson);
     back.addEventListener('click', async event => {
       const embedded = window.parent && window.parent !== window;
-      if (!pendingSave && !embedded) return;
+      if (!pendingSave && !embedded) { saveNuggets(); return; }
       event.preventDefault();
       if (pendingSave && !await pendingSave) return;
       if (embedded) {
@@ -58,9 +58,15 @@
         playerControl('pause');
         window.parent.postMessage({type: 'nessy-course-return', hash: '', nuggets}, location.origin);
       }
-      else location.href = back.href;
+      else { saveNuggets(); location.href = back.href; }
     });
   });
+  function saveNuggets() {
+    try {
+      const count = typeof window.nlpCourseNuggets === 'function' ? window.nlpCourseNuggets() : null;
+      if (Number.isSafeInteger(count) && count >= 0) localStorage.setItem('nessy.animals.course.nuggets', String(count));
+    } catch (_) {}
+  }
   window.nlpProbeHomeReady = () => {
     if (requested) return;
     requested = true;
