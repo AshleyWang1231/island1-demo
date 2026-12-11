@@ -251,15 +251,14 @@ body[data-animal-result="encourage"] .animal-report-pets .animal-dog{background-
 body.animal-outro-visible .animal-outro-pets{display:block}
 .animal-outro-pets .animal-cat{inset:0 auto auto 0;width:55%;aspect-ratio:1;background-position:100% 50%;animation:guide-bob 1.5s ease-in-out infinite}
 .animal-outro-pets .animal-dog{inset:18% auto auto 45%;width:48%;aspect-ratio:1;background-position:100% 50%;animation:guide-bob 1.7s ease-in-out infinite reverse}
-.animal-cave-miner{display:none;position:absolute;z-index:5;width:15%;aspect-ratio:1;background-image:url('assets/animals/miner-poses.png');background-size:400% 200%;background-repeat:no-repeat;pointer-events:none}
+.animal-cave-miner{display:none;position:absolute;z-index:5;width:15%;aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;pointer-events:none}
 body.animal-cave-visible .animal-cave-miner{display:block}
-.animal-cave-cat{left:30%;top:2%;animation:cave-cat 2.4s steps(1,end) infinite}
-.animal-cave-dog{left:70%;top:10%;animation:cave-dog 2.8s steps(1,end) infinite}
-@keyframes cave-cat{0%,100%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
-@keyframes cave-dog{0%,100%{background-position:0 100%}25%{background-position:33.333% 100%}50%{background-position:66.667% 100%}75%{background-position:100% 100%}}
-.animal-cave-celebration{display:none;position:absolute;z-index:6;left:40%;top:36%;width:20%;aspect-ratio:1;pointer-events:none;background:url('assets/animals/miner-poses.png') 100% 0 / 400% 200% no-repeat;animation:guide-bob 1s ease-in-out infinite}
+.animal-cave-cat{left:30%;top:2%;background-image:url('assets/animals/cat-mine.png');animation:cave-mine 1.8s steps(1,end) infinite}
+.animal-cave-dog{left:70%;top:10%;background-image:url('assets/animals/dog-mine.png');animation:cave-mine 1.8s steps(1,end) -.75s infinite}
+@keyframes cave-mine{0%,100%{background-position:0 0}8.333%{background-position:33.333% 0}16.667%{background-position:66.667% 0}25%{background-position:100% 0}33.333%{background-position:0 50%}41.667%{background-position:33.333% 50%}50%{background-position:66.667% 50%}58.333%{background-position:100% 50%}66.667%{background-position:0 100%}75%{background-position:33.333% 100%}83.333%{background-position:66.667% 100%}91.667%{background-position:100% 100%}}
+.animal-cave-celebration{display:none;position:absolute;z-index:6;left:40%;top:36%;width:20%;aspect-ratio:1;pointer-events:none;background:url('assets/animals/cat-reward.png') 0 0 / 400% 300% no-repeat;animation:cave-mine 1.8s steps(1,end) infinite,guide-bob 1s ease-in-out infinite}
 body.animal-cave-visible.animal-cave-hero .animal-cave-celebration{display:block}
-body[data-cave-hero="dog"] .animal-cave-celebration{background-position:100% 100%}
+body[data-cave-hero="dog"] .animal-cave-celebration{background-image:url('assets/animals/dog-reward.png')}
 @media(max-width:600px){#dock{width:auto}#dock .slider,#dock .lvl{display:none}#fs span{display:none}}
 </style>
 

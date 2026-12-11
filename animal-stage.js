@@ -57,6 +57,13 @@
         image.fetchPriority = 'low';
         image.src = 'assets/animals/' + animal + '-' + emotion + '.png';
       }
+      schedule(() => {
+        for (const animal of ['cat','dog']) for (const action of ['mine','reward']) {
+          const image = new win.Image();
+          image.fetchPriority = 'low';
+          image.src = 'assets/animals/' + animal + '-' + action + '.png';
+        }
+      }, 8000);
     };
     win.nlpAnimalReaction = (kind, correct, x, y, stageWidth, stageHeight) => {
       const stage = win.document.getElementById('stage');
