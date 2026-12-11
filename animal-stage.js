@@ -16,7 +16,7 @@
     return Math.max(0, 105 * point.scale - point.y);
   }
   function reactionFrames(animal, correct) {
-    return correct ? [1,4,5,6,7,0] : [1,8,9,10,11,0];
+    return correct ? [0,1,2,3,4,5,6,7,8,9,10,11] : [1,8,9,10,11,0];
   }
   function install(win) {
     let current, audio;
@@ -48,6 +48,16 @@
         });
       } catch (_) {}
     }
+    let warmed = false;
+    win.nlpAnimalPreload = () => {
+      if (warmed || !win.Image || win.navigator?.connection?.saveData) return;
+      warmed = true;
+      for (const animal of ['cat','dog']) {
+        const image = new win.Image();
+        image.fetchPriority = 'low';
+        image.src = 'assets/animals/' + animal + '-celebrate.png';
+      }
+    };
     win.nlpAnimalReaction = (kind, correct, x, y, stageWidth, stageHeight) => {
       const stage = win.document.getElementById('stage');
       const player = stage?.querySelector('ruffle-player');
@@ -76,7 +86,7 @@
         sprites[active].style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
         sprites[active].style.opacity = '1'; sprites[1-active].style.opacity = '0';
         frame++;
-        if (frame < frames.length) current.timer = schedule(advance, 210);
+        if (frame < frames.length) current.timer = schedule(advance, correct ? 100 : 210);
         else current.timer = schedule(clearReaction, 8000);
       }
       function reposition() {

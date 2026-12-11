@@ -75,7 +75,7 @@
     }, 0);
   };
   window.nlpProbeGameStarted = (id, wordlist) => {
-    if (id === gameId && wordlist === 'stage_' + stageId) { gameStarted = true; receiver.start(); document.body.classList?.add('game-visible'); if (suspended) playerControl('pause'); }
+    if (id === gameId && wordlist === 'stage_' + stageId) { gameStarted = true; receiver.start(); window.nlpAnimalPreload?.(); document.body.classList?.add('game-visible'); if (suspended) playerControl('pause'); }
     else receiver.cancel();
   };
   window.nlpProbeGameResults = (id, hits, misses, single, time, legacyError, wordlist) => {
