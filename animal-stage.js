@@ -74,7 +74,7 @@
     win.nlpAnimalPreload = () => {
       if (warmed || !win.Image || win.navigator?.connection?.saveData) return;
       warmed = true;
-      for (const animal of ['cat','dog']) for (const emotion of ['celebrate','encourage']) {
+      for (const animal of ['cat','dog']) for (const emotion of ['tickle','encourage']) {
         const image = new win.Image();
         image.fetchPriority = 'low';
         image.src = 'assets/animals/' + animal + '-' + emotion + (animal === 'dog' && emotion === 'encourage' ? '-v2' : '') + '.png';
