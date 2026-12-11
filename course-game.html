@@ -83,6 +83,7 @@ header :focus-visible{outline-color:#fff}
 .boot-pet.dog{background-image:url(assets/animals/dog-acting.png);background-position:0 0;animation-delay:-1s}
 .boot .ring{width:3.4rem; height:3.4rem; border-radius:50%; border:5px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .9s linear infinite}
 body.ready.game-visible .boot{opacity:0; pointer-events:none}
+body.ready.game-visible.animal-loading .boot{opacity:1;pointer-events:auto;z-index:100}
 body:not(.game-visible) #stage ruffle-player{visibility:hidden}
 body.report-phase #stage::before{height:15%;background:#fff}
 body.report-phase #stage::after{display:block;top:0;right:0;bottom:auto;width:21%;height:8%;background:#fff}

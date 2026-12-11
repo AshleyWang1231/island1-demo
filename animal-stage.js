@@ -156,6 +156,14 @@
       brainReactionTimer = schedule(() => { win.document.body.dataset.brainReaction = 'idle'; }, 1800);
     };
     win.nlpAnimalScore = (hits, total) => { win.document.body.dataset.animalResult = hits >= Math.ceil(total*.8) ? 'great' : 'encourage'; };
+    win.nlpAnimalLoading = visible => {
+      if (visible) {
+        const text = win.document.getElementById?.('boottxt');
+        if (text) text.textContent = 'Loading…';
+        win.document.body.classList.add('animal-loading');
+      }
+      else win.document.body.classList.remove('animal-loading');
+    };
     win.nlpAnimalOutro = () => win.document.body.classList.add('animal-outro-visible');
     win.nlpAnimalCave = visible => {
       if (visible) win.nlpBrainScene('end');
