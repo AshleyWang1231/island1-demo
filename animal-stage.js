@@ -19,7 +19,8 @@
     return [0,1,2,3,4,5,6,7,8,9,10,11];
   }
   function install(win) {
-    let current, audio;
+    let current, audio, voice;
+    const voices = {};
     const schedule = win.setTimeout ? win.setTimeout.bind(win) : setTimeout;
     const cancel = win.clearTimeout ? win.clearTimeout.bind(win) : clearTimeout;
     function clearReaction() {
@@ -29,7 +30,7 @@
       current.observer?.disconnect();
       current.element.remove(); current = null;
     }
-    function playReaction(correct) {
+    function playTone(correct) {
       try {
         const Audio = win.AudioContext || win.webkitAudioContext;
         if (!Audio) return;
@@ -48,6 +49,27 @@
         });
       } catch (_) {}
     }
+    function animalVoice(animal) {
+      if (!win.Audio) return null;
+      if (!voices[animal]) {
+        const clip = new win.Audio('assets/animals/' + animal + '-voice.mp3');
+        clip.preload = 'auto';
+        voices[animal] = clip;
+      }
+      return voices[animal];
+    }
+    function playReaction(animal, correct) {
+      try {
+        const clip = animalVoice(animal);
+        if (!clip) return playTone(correct);
+        if (voice) { voice.pause(); voice.currentTime = 0; }
+        voice = clip;
+        clip.volume = correct ? .20 : .14;
+        clip.currentTime = 0;
+        const promise = clip.play();
+        if (promise && typeof promise.catch === 'function') promise.catch(() => playTone(correct));
+      } catch (_) { playTone(correct); }
+    }
     let warmed = false;
     win.nlpAnimalPreload = () => {
       if (warmed || !win.Image || win.navigator?.connection?.saveData) return;
@@ -58,6 +80,7 @@
         image.src = 'assets/animals/' + animal + '-' + emotion + '.png';
       }
       schedule(() => {
+        try { animalVoice('cat'); animalVoice('dog'); } catch (_) {}
         for (const animal of ['cat','dog']) for (const action of ['mine','reward','outro']) {
           const image = new win.Image();
           image.fetchPriority = 'low';
@@ -71,7 +94,7 @@
       if (!stage || !player || !Number.isFinite(+x) || !Number.isFinite(+y) || !(stageWidth > 0 && stageHeight > 0)) return;
       clearReaction();
       const animal = kind === 'shirley' ? 'cat' : 'dog';
-      playReaction(!!correct);
+      playReaction(animal, !!correct);
       const frames = reactionFrames(animal, !!correct);
       const wrapper = win.document.createElement('div');
       wrapper.className = 'animal-reaction ' + (correct ? 'is-correct' : 'is-incorrect');
