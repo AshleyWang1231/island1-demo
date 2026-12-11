@@ -138,7 +138,7 @@
   window.nlpBoot = async (status) => {
     status('Reading file list…');
     const savedState = idbGet('state').catch(e => { blocked = true; saveFailed(e); return null; });
-    const starterData = new Promise(resolve => {
+    const starterData = window.NessyCourseStarter ? Promise.resolve(window.NessyCourseStarter) : new Promise(resolve => {
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = setTimeout(() => { controller?.abort(); resolve(null); }, 6000);
       fetch('course-starter-data.json', controller ? {signal: controller.signal} : undefined)
